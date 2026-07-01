@@ -1,13 +1,15 @@
 import { useState } from 'react';
-import './App.css'
+
+import './App.css';
+import Card from '../components/Card/index';
 
 function App() {
   //const [count, setCount] = useState(0)
 
-  const [title, setTitle]         = useState("")
-  const [categoria, setCategoria] = useState("")
+  const [title, setTitle]         = useState("");
+  const [categoria, setCategoria] = useState("");
 
-  const [todo, setTodo] = useState([])
+  const [todo, setTodo] = useState([]);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -19,9 +21,9 @@ function App() {
         categoria
       }
     ])
-  }
+  };
 
-  return (
+   return (
     <div className='todo-list'>
       <h1 id="title">Lista de Tarefas</h1>
       <div className='search'>
@@ -52,6 +54,7 @@ function App() {
         
       </div>
       <hr/>
+      <Card />
       <hr/>
       <div className='create-task'> 
         <h2>Criar Tarefa:</h2>
@@ -68,7 +71,7 @@ function App() {
         </form>
       </div>
     </div>
-  )
+   )
 }
 
-export default App
+export default App;
