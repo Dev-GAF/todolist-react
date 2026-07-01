@@ -1,0 +1,22 @@
+.delete-button {
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    font-weight: bold;
+    background-color: rgb(187, 10, 10);
+    color: white;
+    padding: 10px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    height: 26px;
+    width: 35px;
+
+    border: none;
+    border-radius: 2px;
+}
+
+.delete-button:hover {
+    background-color: rgba(207, 7, 7, 0.647);
+    cursor: pointer;
+}
