@@ -1,0 +1,35 @@
+.card {
+    background-color: white;
+    min-height: 70px;
+    margin: 0 30px;
+    padding: 15px 8px;
+
+    border-radius: 2px;
+
+    display: grid;
+    grid-template-columns: 1fr auto;
+    justify-content: space-between;
+}
+
+.task {
+    color: rgba(0, 0, 0, 0.68)
+}
+
+.category-task {
+    color: rgba(0, 0, 0, 0.384);
+}
+
+.description {
+    overflow-wrap: break-word;
+    word-break: break-word;
+}
+
+.buttons {
+    display: flex;
+    justify-content: end;
+    align-items: center;
+}
+
+.buttons .complete-button {
+    margin-right: 6px;
+}
