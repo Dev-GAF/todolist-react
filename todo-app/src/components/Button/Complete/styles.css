@@ -1,0 +1,22 @@
+.complete-button {
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    font-weight: bold;
+    background-color: rgb(12, 169, 12);
+    color: white;
+    padding: 10px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    height: 26px;
+    width: 95px;
+
+    border: none;
+    border-radius: 2px;
+}
+
+.complete-button:hover {
+    background-color: rgba(7, 207, 7, 0.837);
+    cursor: pointer;
+}
