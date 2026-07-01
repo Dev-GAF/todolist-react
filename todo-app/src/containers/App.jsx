@@ -1,7 +1,17 @@
+import { useState } from 'react';
 import './App.css'
 
 function App() {
   //const [count, setCount] = useState(0)
+
+  const [title, setTitle]         = useState("")
+  const [categoria, setCategoria] = useState("")
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    alert(`Title: ${title}\nCategoria: ${categoria}`);
+  }
 
   return (
     <div className='todo-list'>
@@ -37,10 +47,10 @@ function App() {
       <hr/>
       <div className='create-task'> 
         <h2>Criar Tarefa:</h2>
-        <form>
-          <input type="text" placeholder='Digite o título'/>
+        <form onSubmit={handleSubmit}>
+          <input type="text" value={title} onChange={(e) => setTitle(e.target.value)} placeholder='Digite o título'/>
           <br/>
-          <select defaultValue="" id="categoria">
+          <select defaultValue="" id="categoria" value={categoria} onChange={(e) => setCategoria(e.target.value)}>
             <option value="" disabled hidden>Selecione uma categoria</option>
             <option value="Trabalho">Trabalho</option>
             <option value="Pessoal">Pessoal</option>
