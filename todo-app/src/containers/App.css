@@ -9,8 +9,8 @@
 
 #title {
     text-align: center;
-    padding: 20px;
-    font-size: 25px;
+    padding: 30px;
+    font-size: 30px;
     color: rgb(35, 35, 35);
 }
 
@@ -22,7 +22,7 @@ hr {
 
 .search, .filter, .create-task {
     margin: 0 25px;
-    font-size: 14px;
+    font-size: 15px;
 }
 
 .search h2, .filter h2, .create-task h2 {
