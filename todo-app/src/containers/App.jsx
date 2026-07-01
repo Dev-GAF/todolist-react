@@ -7,10 +7,18 @@ function App() {
   const [title, setTitle]         = useState("")
   const [categoria, setCategoria] = useState("")
 
+  const [todo, setTodo] = useState([])
+
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    alert(`Title: ${title}\nCategoria: ${categoria}`);
+    setTodo((currentTasks) => [
+      ...currentTasks,
+      {
+        title,
+        categoria
+      }
+    ])
   }
 
   return (
