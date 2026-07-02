@@ -15,6 +15,12 @@ function App()
   const handleSubmit = (e) => {
     e.preventDefault();
 
+    if ((title.trim() !== '' && categoria.trim() === '') || 
+        (title.trim() === '' && categoria.trim() !== ''))
+    {
+      alert("Erro! Descrição da tarefa incompleta.");
+    }
+
     if (title.trim() !== '' && categoria.trim() !== '') 
     {
       const newTodos = {
