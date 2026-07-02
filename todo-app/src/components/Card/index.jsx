@@ -3,13 +3,13 @@ import './styles.css';
 import Complete from '../Button/Complete/index';
 import Delete from '../Button/Delete/index';
 
-function Card()
+function Card({ todo })
 {
    return(
       <div className='card'>
          <div className='description'>
-            <p className='task'>Banho Gelado</p>
-            <small className='category-task'>Pessoal</small>
+            <p className='task'>{todo.text}</p>
+            <small className='category-task'>{todo.category}</small>
          </div>
          <div className='buttons'>
             <Complete />

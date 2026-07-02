@@ -3,26 +3,32 @@ import { useState } from 'react';
 import './App.css';
 import Card from '../components/Card/index';
 
-function App() {
+function App() 
+{
   //const [count, setCount] = useState(0)
 
   const [title, setTitle]         = useState("");
   const [categoria, setCategoria] = useState("");
 
-  const [todo, setTodo] = useState([]);
+  const [todos, setTodos] = useState([]);
 
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    setTodo((currentTasks) => [
-      ...currentTasks,
-      {
-        title,
-        categoria
-      }
-    ])
-  };
+    if (title.trim() !== '' && categoria.trim() !== '') 
+    {
+      const newTodos = {
+        id: Date.now(),
+        text: title,
+        category: categoria 
+      };
 
+      setTodos((prevTodos) => [...prevTodos, newTodos]);
+    
+      setTitle("");
+      setCategoria("");
+    };
+  }
    return (
     <div className='todo-list'>
       <h1 id="title">Lista de Tarefas</h1>
@@ -54,7 +60,19 @@ function App() {
         
       </div>
       <hr/>
-      <Card />
+      {todos.map((todo) => (
+          <Card todo={todo} key={todo.id}/>
+      ))
+      }
+      
+      {/* <ul>
+        {todos.map((todo) => (
+          <li key={todo.id}>
+            {todo.text + " | " + todo.category}
+          </li>
+        ))
+        }
+      </ul> */}
       <hr/>
       <div className='create-task'> 
         <h2>Criar Tarefa:</h2>
