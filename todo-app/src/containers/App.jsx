@@ -10,6 +10,8 @@ function App()
   const [title, setTitle]         = useState("");
   const [categoria, setCategoria] = useState("");
 
+  const [searchText, setSearchText] = useState("");
+
   const [filterStatus, setFilterStatus] = useState("Todas");
 
   const [todos, setTodos] = useState([]);
@@ -60,7 +62,11 @@ function App()
     setTodos(newTodos);
   }
 
-  const filteredTodosStatus = todos.filter((todo) => {
+  const searchedTodos = todos.filter((todo) => 
+    todo.text.toLowerCase().includes(searchText.toLowerCase())
+  );
+
+  const filteredTodos = searchedTodos.filter((todo) => {
     if (filterStatus === "Todas")
       return true;
     
@@ -76,7 +82,7 @@ function App()
       <h1 id="title">Lista de Tarefas</h1>
       <div className='search'>
         <h2>Pesquisar: </h2>
-        <input type="search" placeholder='Digite para pesquisar...'/>
+        <input type="search" value={searchText} onChange={(e) => setSearchText(e.target.value)} placeholder='Digite para pesquisar...'/>
       </div>
       <hr/>
       <div className='filter'>
@@ -102,7 +108,7 @@ function App()
         
       </div>
       <hr/>
-      { filteredTodosStatus.map((todo) => (
+      { filteredTodos.map((todo) => (
           <Card 
             key={todo.id}
             todo={todo}
