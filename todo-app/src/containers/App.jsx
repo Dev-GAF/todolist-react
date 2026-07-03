@@ -9,6 +9,7 @@ function App()
 
   const [title, setTitle]         = useState("");
   const [categoria, setCategoria] = useState("");
+  const [filterStatus, setFilterStatus] = useState("Todas");
 
   const [todos, setTodos] = useState([]);
 
@@ -47,6 +48,17 @@ function App()
     setTodos((prevTodos) => prevTodos.filter((todo) => todo.id !== id));
   }
 
+  const filteredTodos = todos.filter((todo) => {
+    if (filterStatus === "Todas")
+      return true;
+    
+    if (filterStatus === "Completas")
+      return todo.completed;
+
+    if (filterStatus === "Incompletas")
+      return !todo.completed;
+  });
+
    return (
     <div className='todo-list'>
       <h1 id="title">Lista de Tarefas</h1>
@@ -62,7 +74,7 @@ function App()
           <div>
             <label id="status">Status:</label>
             <br/>
-            <select id="options-task">
+            <select id="options-task" onChange={(e) => setFilterStatus(e.target.value)} onC> 
               <option value="Todas">Todas</option>
               <option value="Completas">Completas</option>
               <option value="Incompletas">Incompletas</option>
@@ -78,24 +90,24 @@ function App()
         
       </div>
       <hr/>
-      {todos.map((todo) => (
+      { filteredTodos.map((todo) => (
           <Card 
             key={todo.id}
             todo={todo}
             onComplete={handleComplete}
             onDelete={handleDelete}
           />
+        ))}
+      {/* {todos.map((todo) => (
+          <Card 
+            key={todo.id}
+            todo={todo}
+            onComplete={handleComplete}
+            onDelete={handleDelete}
+            onFilterStatus={handleFilterStatus}
+          />
       ))
-      }
-      
-      {/* <ul>
-        {todos.map((todo) => (
-          <li key={todo.id}>
-            {todo.text + " | " + todo.category}
-          </li>
-        ))
-        }
-      </ul> */}
+      } */}
       <hr/>
       <div className='create-task'> 
         <h2>Criar Tarefa:</h2>
