@@ -2,11 +2,11 @@ import './styles.css';
 import { Trash2 } from 'lucide-react';
 
 
-function Delete()
+function Delete({ onClick })
 {
    return(
       <>
-         <button className='delete-button'><Trash2 size={16}/></button>
+         <button className='delete-button' onClick={onClick}><Trash2 size={16}/></button>
       </>
    )
 }

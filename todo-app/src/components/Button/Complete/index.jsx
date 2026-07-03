@@ -1,10 +1,10 @@
 import './styles.css'
 
-function Complete()
+function Complete({ onClick })
 {
    return(
       <>
-         <button className='complete-button'>Completar</button>
+         <button className='complete-button' onClick={onClick}>Completar</button>
       </>
    )
 }

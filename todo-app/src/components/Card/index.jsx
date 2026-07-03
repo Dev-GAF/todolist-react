@@ -3,17 +3,17 @@ import './styles.css';
 import Complete from '../Button/Complete/index';
 import Delete from '../Button/Delete/index';
 
-function Card({ todo })
+function Card({ todo, onComplete, onDelete })
 {
    return(
       <div className='card'>
          <div className='description'>
-            <p className='task'>{todo.text}</p>
-            <small className='category-task'>{todo.category}</small>
+            <p className={todo.completed ? 'task completed' : 'task'}>{todo.text}</p>
+            <small className={todo.completed ? 'category-task completed' : 'category-task'}>{todo.category}</small>
          </div>
          <div className='buttons'>
-            <Complete />
-            <Delete />
+            <Complete onClick={() => onComplete(todo.id)}/>
+            <Delete onClick={() => onDelete(todo.id)}/>
          </div>
       </div>
    )

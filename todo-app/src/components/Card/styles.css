@@ -33,3 +33,7 @@
 .buttons .complete-button {
     margin-right: 6px;
 }
+
+.completed {
+    text-decoration: line-through;
+}

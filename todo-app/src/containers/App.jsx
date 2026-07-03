@@ -26,7 +26,8 @@ function App()
       const newTodos = {
         id: Date.now(),
         text: title,
-        category: categoria 
+        category: categoria,
+        completed: false
       };
 
       setTodos((prevTodos) => [...prevTodos, newTodos]);
@@ -35,6 +36,17 @@ function App()
       setCategoria("");
     };
   }
+
+  const handleComplete = (id) => {
+    setTodos((prevTodos) => prevTodos.map((todo) => (
+      todo.id === id ? { ...todo, completed: !todo.completed } : todo
+    )))
+  }
+
+  const handleDelete = (id) => {
+    setTodos((prevTodos) => prevTodos.filter((todo) => todo.id !== id));
+  }
+
    return (
     <div className='todo-list'>
       <h1 id="title">Lista de Tarefas</h1>
@@ -67,7 +79,12 @@ function App()
       </div>
       <hr/>
       {todos.map((todo) => (
-          <Card todo={todo} key={todo.id}/>
+          <Card 
+            key={todo.id}
+            todo={todo}
+            onComplete={handleComplete}
+            onDelete={handleDelete}
+          />
       ))
       }
       
