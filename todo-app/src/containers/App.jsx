@@ -9,6 +9,7 @@ function App()
 
   const [title, setTitle]         = useState("");
   const [categoria, setCategoria] = useState("");
+
   const [filterStatus, setFilterStatus] = useState("Todas");
 
   const [todos, setTodos] = useState([]);
@@ -48,7 +49,18 @@ function App()
     setTodos((prevTodos) => prevTodos.filter((todo) => todo.id !== id));
   }
 
-  const filteredTodos = todos.filter((todo) => {
+  const handleOrderClick = (order) => {
+    let newTodos = [...todos];
+    
+    if (order === "asc")
+      newTodos.sort((a, b) => (a.text > b.text) ? 1 : (a.text < b.text) ? -1 : 0);
+    else 
+      newTodos.sort((a, b) => (a.text < b.text) ? 1 : (a.text > b.text) ? -1 : 0);
+
+    setTodos(newTodos);
+  }
+
+  const filteredTodosStatus = todos.filter((todo) => {
     if (filterStatus === "Todas")
       return true;
     
@@ -74,7 +86,7 @@ function App()
           <div>
             <label id="status">Status:</label>
             <br/>
-            <select id="options-task" onChange={(e) => setFilterStatus(e.target.value)} onC> 
+            <select id="options-task" value={filterStatus} onChange={(e) => setFilterStatus(e.target.value)}> 
               <option value="Todas">Todas</option>
               <option value="Completas">Completas</option>
               <option value="Incompletas">Incompletas</option>
@@ -83,14 +95,14 @@ function App()
           <div className='alphabetical-order'>
             <label id="order">Ordem Alfabética:</label>
             <br/>
-            <button type="submit">Asc</button>
-            <button type="submit">Desc</button>
+            <button type="button" onClick={() => handleOrderClick("asc")}>Asc</button>
+            <button type="button" onClick={() => handleOrderClick("desc")}>Desc</button>
           </div>
         </div>
         
       </div>
       <hr/>
-      { filteredTodos.map((todo) => (
+      { filteredTodosStatus.map((todo) => (
           <Card 
             key={todo.id}
             todo={todo}
