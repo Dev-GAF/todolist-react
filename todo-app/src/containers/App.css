@@ -96,3 +96,33 @@ hr {
 
     margin: 10px 0px 20px 0px;
 }
+
+@media (max-width: 768px) {
+    .todo-list {
+        width: 95%;
+    }
+
+    .separator {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .card {
+        grid-template-columns: 1fr;
+    }
+
+    .buttons {
+        justify-content: flex-start;
+        margin-top: 10px;
+    }
+
+    .alphabetical-order {
+        display: flex;
+        gap: 8px;
+    }
+
+    .alphabetical-order button {
+        flex: 1;
+        margin: 0;
+    }
+}
