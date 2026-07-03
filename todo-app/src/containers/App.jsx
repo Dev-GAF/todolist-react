@@ -116,24 +116,16 @@ function App()
         
       </div>
       <hr/>
-      { filteredTodos.map((todo) => (
+      { 
+      filteredTodos.map((todo) => (
           <Card 
             key={todo.id}
             todo={todo}
             onComplete={handleComplete}
             onDelete={handleDelete}
           />
-        ))}
-      {/* {todos.map((todo) => (
-          <Card 
-            key={todo.id}
-            todo={todo}
-            onComplete={handleComplete}
-            onDelete={handleDelete}
-            onFilterStatus={handleFilterStatus}
-          />
-      ))
-      } */}
+        ))
+      }
       <hr/>
       <div className='create-task'> 
         <h2>Criar Tarefa:</h2>
